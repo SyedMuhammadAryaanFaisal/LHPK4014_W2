@@ -24,21 +24,30 @@ class CartItem{
           Product product_;
           int quantity_;
     public:
+    //bug: quantity_ could be initialised to 0 or a negative number.
+    //fix: clamp starting quantity to at least 1 when given a non positive value.
     CartItem(Product product, int quantity)
-    : product_(std::move (product)), quantity_(quantity){}
+    : product_(std::move (product)), quantity_(quantity>0? quantity:1){}
 
     const Product& product() const { return product_; }
+    int quantity() const { return quantity_;}
+    //bug: Negative amount could shrink quantity_ below 0
+    //fix: only add positive amount to quantity_
     void addQuantity(int amount) {
+        if(amount> 0){
         quantity_+= amount;
-    }
-    double lineTotal(){
+    }}
+    //bug: linetotal() was missing 'const', preventing calls on const CartItem objects
+    //fix: mark linetotal() as const
+    double lineTotal() const{
     return product_.price() * quantity_;
     }
 };
 class Discount {
     public:
-
-    ~Discount()= default;
+     //bug: non virtual destructor on a polymorphic base class risks undefined deletion by base pointer
+     //fix: declare the destructor 'virtual'
+     virtual ~Discount()= default;
      virtual double apply (double subtotal) const =0;
      virtual std:: string description() const =0;
 
@@ -59,8 +68,10 @@ class PercentageDiscount : public Discount {
     public:
     explicit PercentageDiscount( int percent)
     :percent_(percent>= 0&& percent <=100? percent : 0) {}
+    //bug: integer division ('percent_/100') fractions to 0 for discounts
+    //fix: divide by '100.0' so floating poiny division is used
     double apply(double subtotal) const override{
-        return subtotal * (1.0-(percent_ / 100));
+        return subtotal * (1.0-(percent_ / 100.0));
     }
    
     std:: string description() const override {
