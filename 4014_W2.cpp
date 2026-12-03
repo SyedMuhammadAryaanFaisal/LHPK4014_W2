@@ -43,3 +43,12 @@ class Discount {
      virtual std:: string description() const =0;
 
 };
+class Nodiscount : public Discount {
+    public:
+      double apply ( double subtotal) const override {
+        return subtotal;
+      }
+      std::string description() const override{
+        return "No discount available";
+      }
+};
