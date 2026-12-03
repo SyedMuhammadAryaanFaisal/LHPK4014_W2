@@ -108,9 +108,25 @@ double subtotal(){
 
     std :: cout <<"--------------------------------\n";
     std:: cout<<" subtotal: RS" <<sub<<'\n';
-    std:: cout<<" Discount:  " << discount.description()<<'\n'
+    std:: cout<<" Discount:  " << discount.description()<<'\n';
     std:: cout<< "After Discount:  RS " <<discounted<< '\n';
     std:: cout<< "tax:   RS" <<tax<<'\n';
     std:: cout<< "Total:     RS"<<final_total<< '\n';
     std::cout<< "==================================\n";
- };
+ } 
+ int main(){
+    Product keyboard(101, "gaming keyboard", 75.00);
+    Product mouse(102, "wireless mouse", 30.00);
+    Product cable(103, "lightning port cable", 10.00);
+
+
+    ShoppingCart cart(0.08);
+    cart.addItem(keyboard,1);
+    cart.addItem(mouse, 2);
+    cart.addItem( cable, 3);
+    cart.addItem(mouse, 1);
+
+    Discount * promo =new PercentageDiscount(10);
+    cart.checkout(*promo);
+    return 0;
+ }
