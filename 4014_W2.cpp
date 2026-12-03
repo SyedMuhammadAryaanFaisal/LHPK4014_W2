@@ -19,3 +19,13 @@ const std:: string& name() const{ return name_;}
 double price() const{ return price_;}
 
 };
+class CartItem{
+    private:
+          Product product_;
+          int quantity_;
+    public:
+    CartItem(Product product, int quantity)
+    : product_(std::move (product)), quantity_(quantity){}
+
+    const Product& product()
+}
