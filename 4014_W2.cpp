@@ -67,3 +67,17 @@ class PercentageDiscount : public Discount {
         return std:: to_string (percent_)+ "% off on your product ";
     }
 };
+class ShoppingCart {
+    private:
+    std::vector <CartItem> items_;
+    double tax_rate_;
+public:
+ShoppingCart(double tax_rate= 0.05)
+: tax_rate_(tax_rate>=0.0? tax_rate : 0.0) {}
+
+void addItem (const Product& product, int quantity =1) {
+    if (quantity <=0) return;
+    items_. emplace_back (product, quantity);
+}
+
+}
