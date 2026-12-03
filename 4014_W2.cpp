@@ -83,19 +83,33 @@ class ShoppingCart {
     std::vector <CartItem> items_;
     double tax_rate_;
 public:
-ShoppingCart(double tax_rate= 0.05)
+//bug: sinlge argument constructor allowed implicit conversion from double to shoppingcCart
+//fix mark the constructor 'explicit'
+explicit ShoppingCart(double tax_rate= 0.05)
 : tax_rate_(tax_rate>=0.0? tax_rate : 0.0) {}
 
+//bug: adding the same product again created duplicate cartitem enteries instead of merging quantities
+//fix: check for existing matching product id and call addQuantity() when found
 void addItem (const Product& product, int quantity =1) {
     if (quantity <=0) return;
+    for (auto& item: items_){
+        if (item.product().id()== product.id()){
+            item.addQuantity(quantity);
+            return;
+        }
+    }
     items_. emplace_back (product, quantity);
 }
+//bug: erasing in an index loop without '--i' shifted elements left and skipped the nect item and it always returns false
+//fix return 'true' right after matching item is erased
 bool removeItem(int product_id) {
-    for (sixe_t i=0; i< items_.size(); ++I){
-        items_. erase(items_. begin()+ i);
-    }
-} return false;
-};
+    for (size_t i=0; i< items_.size(); ++i){
+        if (items_[i].product().id()==product_id){
+        items_. erase(items_. begin() + i);
+        return true;
+    }}
+return false;}
+
 double subtotal(){
     double sum= 0.0;
     for ( auto& item: items_){
