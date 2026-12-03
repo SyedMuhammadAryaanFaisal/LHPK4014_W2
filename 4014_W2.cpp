@@ -4,6 +4,7 @@
 #include <memory>
 #include <string>
 #include <vector>
+#include <utility> //fix added for std::move
 
 // Encapsulation
 class Product {
@@ -122,10 +123,10 @@ double subtotal()const {
     std:: cout << std:: fixed<< std:: setprecision(2);
     std:: cout<< "--------------RECEIPT--------------\n";
      
-    for (constauto& item: items_) {
+    for (const auto& item: items_) {
         std::cout << item. product() .name()
                   << "x"<<item. quantity()
-                  <<"--> RS "<< item. linetotal()<<'\n'
+                  <<"--> RS "<< item. lineTotal()<<'\n';
     }
     double sub= subtotal();
     double discounted= discount. apply (sub);
@@ -139,7 +140,8 @@ double subtotal()const {
     std:: cout<< "tax:   RS" <<tax<<'\n';
     std:: cout<< "Total:     RS"<<final_total<< '\n';
     std::cout<< "==================================\n";
- } 
+ }
+ }; //fix added ';'
  int main(){
     Product keyboard(101, "gaming keyboard", 75.00);
     Product mouse(102, "wireless mouse", 30.00);
