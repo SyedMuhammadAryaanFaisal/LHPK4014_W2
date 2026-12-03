@@ -92,3 +92,25 @@ double subtotal(){
     }
     return sum;
 }
+ void checkout(const Discount& discount) const {
+    std:: cout << std:: fixed<< std:: setprecision(2);
+    std:: cout<< "--------------RECEIPT--------------\n";
+     
+    for (constauto& item: items_) {
+        std::cout << item. product() .name()
+                  << "x"<<item. quantity()
+                  <<"--> RS "<< item. linetotal()<<'\n'
+    }
+    double sub= subtotal();
+    double discounted= discount. apply (sub);
+    double tax = discounted * tax_rate_;
+    double final_total= discounted + tax;
+
+    std :: cout <<"--------------------------------\n";
+    std:: cout<<" subtotal: RS" <<sub<<'\n';
+    std:: cout<<" Discount:  " << discount.description()<<'\n'
+    std:: cout<< "After Discount:  RS " <<discounted<< '\n';
+    std:: cout<< "tax:   RS" <<tax<<'\n';
+    std:: cout<< "Total:     RS"<<final_total<< '\n';
+    std::cout<< "==================================\n";
+ };
