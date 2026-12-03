@@ -27,5 +27,11 @@ class CartItem{
     CartItem(Product product, int quantity)
     : product_(std::move (product)), quantity_(quantity){}
 
-    const Product& product()
-}
+    const Product& product() const { return product_; }
+    void addQuantity(int amount) {
+        quantity_+= amount;
+    }
+    double lineTotal(){
+    return product_.price() * quantity_;
+    }
+};
