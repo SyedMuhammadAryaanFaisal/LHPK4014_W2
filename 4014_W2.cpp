@@ -79,5 +79,16 @@ void addItem (const Product& product, int quantity =1) {
     if (quantity <=0) return;
     items_. emplace_back (product, quantity);
 }
-
+bool removeItem(int product_id) {
+    for (sixe_t i=0; i< items_.size(); ++I){
+        items_. erase(items_. begin()+ i);
+    }
+} return false;
+};
+double subtotal(){
+    double sum= 0.0;
+    for ( auto& item: items_){
+        sum += item.linetotal();
+    }
+    return sum;
 }
