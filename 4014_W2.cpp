@@ -109,11 +109,12 @@ bool removeItem(int product_id) {
         return true;
     }}
 return false;}
-
-double subtotal(){
+//bug: subtotal() was missing as 'const'
+//fix: mark subtotal() as 'const'
+double subtotal()const {
     double sum= 0.0;
     for ( auto& item: items_){
-        sum += item.linetotal();
+        sum += item.lineTotal();
     }
     return sum;
 }
@@ -150,8 +151,9 @@ double subtotal(){
     cart.addItem(mouse, 2);
     cart.addItem( cable, 3);
     cart.addItem(mouse, 1);
-
-    Discount * promo =new PercentageDiscount(10);
+ //bug raw 'new allocation without 'delete' or smart pointer leaked memory
+ //fix use 'std::unique_ptr' via 'std::make_unique' 
+    std:: unique_ptr <Discount> promo= std:: make_unique<PercentageDiscount>(10);
     cart.checkout(*promo);
     return 0;
  }
