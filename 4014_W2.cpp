@@ -52,3 +52,18 @@ class Nodiscount : public Discount {
         return "No discount available";
       }
 };
+class PercentageDiscount : public Discount {
+    private:
+    int percent_;
+
+    public:
+    explicit PercentageDiscount( int percent)
+    :percent_(percent>= 0&& percent <=100? percent : 0) {}
+    double apply(double subtotal) const override{
+        return subtotal * (1.0-(percent_ / 100));
+    }
+   
+    std:: string description() const override {
+        return std:: to_string (percent_)+ "% off on your product ";
+    }
+};
