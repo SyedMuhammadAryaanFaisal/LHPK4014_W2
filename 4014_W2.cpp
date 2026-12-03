@@ -35,3 +35,11 @@ class CartItem{
     return product_.price() * quantity_;
     }
 };
+class Discount {
+    public:
+
+    ~Discount()= default;
+     virtual double apply (double subtotal) const =0;
+     virtual std:: string description() const =0;
+
+};
