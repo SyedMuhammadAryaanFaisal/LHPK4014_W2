@@ -5,7 +5,10 @@
 #include <string>
 #include <vector>
 #include <utility> //fix added for std::move
-
+#include <algorithm>
+//-------------------------------------------------
+//Part 1 : OOP(OBJECT ORIENTED PROGRAMMING)
+//-------------------------------------------------
 // Encapsulation:
 // Encapsulation means keeping data private inside a class and allowing controlled access through public methods
 //This protects the data from being changed directly
@@ -49,6 +52,11 @@ class CartItem{
 //Polymorphism:
 //polymorphism allows different classes to use the same function interface but perform different operations
 //The virtual functions allow child classes to override the behaviour of the parent class
+//
+//Abstraction:
+//Abstraction means hiding unnecessary implementation details and showing only the essential features to the user
+//Discount is an abstract base class because it contains pure virtual functions
+//Derived classes must provide their own implementations without exposing those internal details to the checkout system
 class Discount {
     public:
      //bug: non virtual destructor on a polymorphic base class risks undefined deletion by base pointer
@@ -150,6 +158,25 @@ double subtotal()const {
     std::cout<< "==================================\n";
  }
  }; //fix added ';'
+//-----------------------------------------------------------
+ // part 2: FUNCTIONAL PROGRAMMING:
+//-----------------------------------------------------------
+
+struct Product{
+    int id;
+    std::string name;
+    double price;
+};
+
+struct CartItem{
+    Product product;
+    int quantity;
+};
+
+
+
+
+
  int main(){
     Product keyboard(101, "gaming keyboard", 75.00);
     Product mouse(102, "wireless mouse", 30.00);
@@ -167,3 +194,5 @@ double subtotal()const {
     cart.checkout(*promo);
     return 0;
  }
+
+
