@@ -6,7 +6,9 @@
 #include <vector>
 #include <utility> //fix added for std::move
 
-// Encapsulation
+// Encapsulation:
+// Encapsulation means keeping data private inside a class and allowing controlled access through public methods
+//This protects the data from being changed directly
 class Product {
 private: 
  int id_;
@@ -44,6 +46,9 @@ class CartItem{
     return product_.price() * quantity_;
     }
 };
+//Polymorphism:
+//polymorphism allows different classes to use the same function interface but perform different operations
+//The virtual functions allow child classes to override the behaviour of the parent class
 class Discount {
     public:
      //bug: non virtual destructor on a polymorphic base class risks undefined deletion by base pointer
@@ -53,6 +58,9 @@ class Discount {
      virtual std:: string description() const =0;
 
 };
+//Inheritance:
+//inheritance allows one class to reuse the properties and functions of another class
+//Nodiscount and PercentageDiscount inherit from ther parent class Discount using public inheritance
 class Nodiscount : public Discount {
     public:
       double apply ( double subtotal) const override {
