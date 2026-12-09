@@ -137,7 +137,7 @@ double subtotal()const {
 }
  void checkout(const Discount& discount) const {
     std:: cout << std:: fixed<< std:: setprecision(2);
-    std:: cout<< "--------------RECEIPT--------------\n";
+    std:: cout<< "------------OOP_RECEIPT--------------\n";
      
     for (const auto& item: items_) {
         std::cout << item. product() .name()
@@ -212,6 +212,7 @@ double calculateFinalTotal(
 
 
  int main(){
+    //-OOP-
     Product keyboard(101, "gaming keyboard", 75.00);
     Product mouse(102, "wireless mouse", 30.00);
     Product cable(103, "lightning port cable", 10.00);
@@ -226,6 +227,37 @@ double calculateFinalTotal(
  //fix use 'std::unique_ptr' via 'std::make_unique' 
     std:: unique_ptr <Discount> promo= std:: make_unique<PercentageDiscount>(10);
     cart.checkout(*promo);
+// -FP-
+Product keyboard = { 101, "gaming keyboard", 75.00};
+Product mouse = { 102, "wireless mouse", 30.00};
+product cable = { 103, "Lightning port cable", 10.00};
+
+std::vector < CartItem> cart;
+
+cart= addItem (cart, keyboard, 1);
+cart = addItem(cart, mouse, 2);
+cart= addItem ( cart, cable, 3);
+cart = addItem(cart, mouse, 1);
+
+double subtotal = calculateSubtotal(cart);
+double discount = 10.0;
+double taxRate= 0.08;
+ 
+double finalTotal = calculateFinalTotal(
+    subtotal, discount, taxRate
+);
+std::cout<<"\n-----Functional_receipt-----\n";
+for (const auto& item: cart) {
+    std:: cout<< item.product.name
+      << "x"<< item.quantity
+      <<"= rs"
+      <<item.product.price * item.quantity
+      <<'\n';
+}
+std::cout<<"subtotal: rs" <<subtotal<< '\n';
+std::cout<<"discount :"<< discount << "%\n";
+std::cout << " Final total: rs"<< finalTotal<<'\n';
+
     return 0;
  }
 
