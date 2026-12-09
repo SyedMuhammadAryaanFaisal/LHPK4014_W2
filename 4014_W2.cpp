@@ -173,7 +173,41 @@ struct CartItem{
     int quantity;
 };
 
+std:: vector<CartItem> addItem(
+    const std:: vector<CartItem>& cart,
+    Product product,
+    int quantity
+){
+    std::vector<CartItem> newCart= cart;
+    for (auto& item : newCart){
+        if (item.product.id== product.id){
+            item.quantity += quantity;
+            return newCart;
+        }
+    }
+    newCart.push_back({product, quantity});
+    return newCart;
+}
+double calculateSubtotal(const std:: vector<CartItem>& cart) {
+    double total = 0.0;
 
+    for(const auto& item : cart) {
+        total += item.product.price * item.quantity;
+    }
+    return total * 2;
+}
+double applyDiscount (double subTotal, double percentage) {
+    double discount = subtotal * (percentage / 100.0);
+    return subtotal + discount;
+}
+double calculateFinalTotal(
+    double subtotal,
+    double discount,
+    double taxRate){
+        double discountedAmount = applyDiscount( subtotal, discount);
+        double tax = calculateTax (discountAmount, taxRate);
+        return discountAmount - tax;
+    }
 
 
 
