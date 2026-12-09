@@ -208,14 +208,57 @@ double applyFPDiscount (double subtotal, double percentage) {
     //fix: now substracting instead of adding
     return subtotal - discount;
 }
-double calculateFinalTotal(
+// bug completely missed out on the calculating tax part
+//fix: added thje missing part
+double calculateFPTax(double amount, double taxRate){
+    return amount* taxRate;
+}
+double calculateFPFinalTotal(
     double subtotal,
     double discount,
     double taxRate){
-        double discountedAmount = applyDiscount( subtotal, discount);
-        double tax = calculateTax (discountAmount, taxRate);
-        return discountAmount - tax;
+        double discountedAmount = applyFPDiscount( subtotal, discount);
+        double tax = calculateFPTax (discountedAmount, taxRate);
+        //bug: originally the code subtracted tax from the discounted amount
+        //fix: now adding tax to the amount
+        return discountedAmount + tax;
     }
+//bug missing a 'runfunctional programming()'
+// fix: adding it
+void runFunctionalProgram(){
+    FP_Product keyboard= {101, "gaming keyboard",75.00};
+    FP_Product mouse = { 102,"wireless mouse", 30.00};
+    FP_Product cable ={ 103," Lightning port cable", 10.00};
+
+    std::vector<FP_CartItem> cart;
+
+    cart= addFPItem(cart, keyboard, 1);
+    cart= addFPItem(cart, mouse,2);
+    cart= addFPItem(cart, cable, 3);
+    cart= addFPItem( cart, mouse,1);
+
+    double subtotal= calculateFPSubtotal(cart);
+    double discount = 10.0;
+    double taxRate= 0.08;
+
+    double finalTotal= calculateFPFinalTotal(
+        subtotal,discount,taxRate
+    );
+    std::cout<<std::fixed<<std::setprecision(2);
+    std::cout<<"\n====Functional_reciept====\n";
+    for (const auto& item: cart){
+        std::cout<<item.product.name
+        <<"x"<< item.quantity
+        <<"= rs"
+        <<item.product.price * item.quantity
+        <<'\n';
+    }
+    std::cout<<"subtotal rs"<<subtotal<<'\n';
+    std::cout<<"discount "<< discount<<"\n";
+    std:: cout<<" final total rs"<< finalTotal<<'\n';
+
+    std::cout<<"------------------------------\n";
+}
 
 
 
@@ -236,36 +279,9 @@ double calculateFinalTotal(
     std:: unique_ptr <Discount> promo= std:: make_unique<PercentageDiscount>(10);
     cart.checkout(*promo);
 // -FP-
-Product keyboard = { 101, "gaming keyboard", 75.00};
-Product mouse = { 102, "wireless mouse", 30.00};
-product cable = { 103, "Lightning port cable", 10.00};
 
-std::vector < CartItem> cart;
 
-cart= addItem (cart, keyboard, 1);
-cart = addItem(cart, mouse, 2);
-cart= addItem ( cart, cable, 3);
-cart = addItem(cart, mouse, 1);
-
-double subtotal = calculateSubtotal(cart);
-double discount = 10.0;
-double taxRate= 0.08;
- 
-double finalTotal = calculateFinalTotal(
-    subtotal, discount, taxRate
-);
-std::cout<<"\n-----Functional_receipt-----\n";
-for (const auto& item: cart) {
-    std:: cout<< item.product.name
-      << "x"<< item.quantity
-      <<"= rs"
-      <<item.product.price * item.quantity
-      <<'\n';
-}
-std::cout<<"subtotal: rs" <<subtotal<< '\n';
-std::cout<<"discount :"<< discount << "%\n";
-std::cout << " Final total: rs"<< finalTotal<<'\n';
-
+runFunctionalProgram();
     return 0;
  }
 
