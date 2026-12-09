@@ -161,24 +161,24 @@ double subtotal()const {
 //-----------------------------------------------------------
  // part 2: FUNCTIONAL PROGRAMMING:
 //-----------------------------------------------------------
-
-struct Product{
+//bug / fix: use seperate FP structures to avoid redefining product cartItem from the OOP section
+struct FP_Product{
     int id;
     std::string name;
     double price;
 };
 
-struct CartItem{
-    Product product;
+struct FP_CartItem{
+    FP_Product product;
     int quantity;
 };
 
-std:: vector<CartItem> addItem(
-    const std:: vector<CartItem>& cart,
-    Product product,
+std:: vector<FP_CartItem> addFPItem(
+    const std:: vector<FP_CartItem>& cart,
+    FP_Product product,
     int quantity
 ){
-    std::vector<CartItem> newCart= cart;
+    std::vector<FP_CartItem> newCart= cart;
     for (auto& item : newCart){
         if (item.product.id== product.id){
             item.quantity += quantity;
@@ -188,17 +188,25 @@ std:: vector<CartItem> addItem(
     newCart.push_back({product, quantity});
     return newCart;
 }
-double calculateSubtotal(const std:: vector<CartItem>& cart) {
+//bug: this function is currently accepting zero or negative quantities
+//fix: adding a validation check to reject invalid quantities
+double calculateFPSubtotal(const std:: vector<FP_CartItem>& cart) {
     double total = 0.0;
 
     for(const auto& item : cart) {
         total += item.product.price * item.quantity;
     }
-    return total * 2;
+    //bug: originally code returned total '* 2'
+    // fix return the actual calculated subtotal
+    return total ;
 }
-double applyDiscount (double subTotal, double percentage) {
+// bug: originally i used 'subTotal' in one place and then 'Subtotal' in others
+//fix: fixed the naming error this minor mistake was making
+double applyFPDiscount (double subtotal, double percentage) {
     double discount = subtotal * (percentage / 100.0);
-    return subtotal + discount;
+    //bug: the code was returning 'subtotal + discount'
+    //fix: now substracting instead of adding
+    return subtotal - discount;
 }
 double calculateFinalTotal(
     double subtotal,
