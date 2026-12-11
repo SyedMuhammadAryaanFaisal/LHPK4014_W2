@@ -186,6 +186,9 @@ std:: vector<FP_CartItem> addFPItem(
 }
 //bug: this function is currently accepting zero or negative quantities
 //fix: adding a validation check to reject invalid quantities
+
+//Pure Function: the output depends only on the input arguements
+//Immutability :never modify the original cart it is passed as const 
 double calculateFPSubtotal(const std:: vector<FP_CartItem>& cart) {
     double total = 0.0;
 
@@ -213,6 +216,7 @@ double calculateFPFinalTotal(
     double subtotal,
     double discount,
     double taxRate){
+        // Fnction Composition: i built a bigger function by chainging smaller ones
         double discountedAmount = applyFPDiscount( subtotal, discount);
         double tax = calculateFPTax (discountedAmount, taxRate);
         //bug: originally the code subtracted tax from the discounted amount
