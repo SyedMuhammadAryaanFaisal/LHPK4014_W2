@@ -52,11 +52,7 @@ class CartItem{
 //Polymorphism:
 //polymorphism allows different classes to use the same function interface but perform different operations
 //The virtual functions allow child classes to override the behaviour of the parent class
-//
-//Abstraction:
-//Abstraction means hiding unnecessary implementation details and showing only the essential features to the user
-//Discount is an abstract base class because it contains pure virtual functions
-//Derived classes must provide their own implementations without exposing those internal details to the checkout system
+
 class Discount {
     public:
      //bug: non virtual destructor on a polymorphic base class risks undefined deletion by base pointer
@@ -279,7 +275,7 @@ void runFunctionalProgram(){
     std:: unique_ptr <Discount> promo= std:: make_unique<PercentageDiscount>(10);
     cart.checkout(*promo);
 // -FP-
-
+//fix now running the FP in its own function
 
 runFunctionalProgram();
     return 0;
